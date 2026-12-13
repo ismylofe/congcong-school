@@ -18,6 +18,8 @@ export interface MascotProps {
 }
 
 const CHARCOAL = "#292e2c";
+// Brows sit on the dark fur, so they need a lighter stroke than CHARCOAL.
+const BROW = "#b9b2a6";
 const MOOD_LABELS: Record<MascotMood, string> = {
   happy: "開心", cheer: "歡呼", sad: "難過", think: "思考",
   wave: "招手", surprise: "驚喜", proud: "自豪", embarrassed: "害羞",
@@ -31,7 +33,7 @@ const IDLE = {
 };
 
 /**
- * Softly modelled SVG panda. Keep the existing accessory anchors:
+ * Softly modelled SVG Formosan black bear. Keep the existing accessory anchors:
  * eyes (45,48)/(75,48) and chest y=88; round the head above them.
  * Each instance owns its paint IDs, including the wardrobe's small previews.
  */
@@ -114,7 +116,7 @@ export function Mascot({
         xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby={id + "-title"}
         style={{ display: "block", overflow: "visible" }}>
         <title id={id + "-title"}>{"聰聰，" + MOOD_LABELS[mood]}</title>
-        <PandaPaint id={id} />
+        <BearPaint id={id} />
         <ellipse cx="60" cy="118.5" rx="28" ry="2.2" fill={paint("ground")} />
         {/* Initial transforms let SVG groups measure before Framer animates them.
             Breathing stays independent of answer reactions. */}
@@ -123,6 +125,8 @@ export function Mascot({
           <motion.g initial={{ x: 0, y: 0, rotate: 0, scale: 1 }} animate={reaction} style={{ originX: "60px", originY: "85px" }}>
             <ellipse cx="60" cy="85" rx="30.5" ry="28" fill={paint("body")} />
             <ellipse cx="61" cy="89" rx="21" ry="20" fill={paint("belly")} />
+            {/* 台灣黑熊胸前的白色 V 字月牙 */}
+            <path d="M39.5 85 Q60 104 80.5 85 Q76.5 82.2 71.8 85.4 Q60 95.5 48.2 85.4 Q43.5 82.2 39.5 85Z" fill={paint("moon")} />
             <path d="M43 103 Q60 112 77 103" fill="none" stroke="#ffffff" strokeOpacity=".35" strokeWidth="1" />
             <g transform={mood === "wave" ? "translate(-11 -23) rotate(-28 23 80)" : undefined}>
               <motion.g initial={{ rotate: 0 }} animate={arm} style={{ originX: "25px", originY: "77px" }}>
@@ -141,11 +145,9 @@ export function Mascot({
             <ellipse cx="87.5" cy="21.5" rx="7.7" ry="8" fill="#161c18" opacity=".25" />
             <path d="M23 16 Q27 9 34 10 M80 12 Q86 8 92 12" fill="none"
               stroke="#a5aca7" strokeOpacity=".19" strokeWidth="1.5" strokeLinecap="round" />
-            <ellipse cx="60" cy="46" rx="42" ry="36" fill={paint("head")} stroke="#dce2dc" strokeWidth=".45" />
+            <ellipse cx="60" cy="46" rx="42" ry="36" fill={paint("head")} />
             <ellipse cx="53" cy="25" rx="24" ry="13" fill={paint("forehead")} />
-            <ellipse cx="60" cy="65" rx="23" ry="15" fill={paint("muzzle")} />
-            <ellipse cx="43.5" cy="49.8" rx="12.4" ry="15.6" transform="rotate(13 43.5 49.8)" fill={paint("patch")} />
-            <ellipse cx="76.5" cy="49.8" rx="12.4" ry="15.6" transform="rotate(-13 76.5 49.8)" fill={paint("patch")} />
+            <ellipse cx="60" cy="66" rx="19" ry="13" fill={paint("muzzle")} />
             <ellipse cx="44.8" cy="47.8" rx="8.4" ry="8.8" fill={paint("eye")} />
             <ellipse cx="75.2" cy="47.8" rx="8.4" ry="8.8" fill={paint("eye")} />
             <Eyes mood={mood} blink={blink} fill={paint("pupil")} />
@@ -167,13 +169,13 @@ export function Mascot({
   );
 }
 
-function PandaPaint({ id }: { id: string }) {
+function BearPaint({ id }: { id: string }) {
   const tones = {
-    head: ["#fffefb", "#fafaf7", "#d4d7d2"],
-    body: ["#fffefa", "#eef1ec", "#cbd5cd"],
-    belly: ["#fffefa", "#f8faf5", "#e6ece4"],
-    dark: ["#545553", "#343734", "#202522"],
-    patch: ["#454d46", "#2c342e", "#222923"],
+    head: ["#5b5d5a", "#3a3c3a", "#232523"],
+    body: ["#575955", "#3b3e3b", "#262926"],
+    belly: ["#4b4e4a", "#3a3d3a", "#2c2f2c"],
+    dark: ["#3c3e3c", "#272927", "#161816"],
+    moon: ["#fffdf6", "#f6efdf", "#ddd2bb"],
     eye: ["#ffffff", "#f9faf6", "#dce3db"],
     pupil: ["#515a51", "#2d362f", "#1d271f"],
   };
@@ -186,10 +188,10 @@ function PandaPaint({ id }: { id: string }) {
       <stop stopColor="#4c544e" /><stop offset="1" stopColor="#252c27" />
     </linearGradient>
     <radialGradient id={id + "-forehead"}>
-      <stop stopColor="#ffffff" stopOpacity=".45" /><stop offset="1" stopColor="#ffffff" stopOpacity="0" />
+      <stop stopColor="#ffffff" stopOpacity=".16" /><stop offset="1" stopColor="#ffffff" stopOpacity="0" />
     </radialGradient>
-    <radialGradient id={id + "-muzzle"}>
-      <stop stopColor="#ffffff" stopOpacity=".6" /><stop offset="1" stopColor="#ffffff" stopOpacity="0" />
+    <radialGradient id={id + "-muzzle"} cx="40%" cy="30%" r="80%">
+      <stop stopColor="#dcbb93" /><stop offset="1" stopColor="#a8825c" />
     </radialGradient>
     <radialGradient id={id + "-ground"}>
       <stop stopColor="#203629" stopOpacity=".18" /><stop offset="1" stopColor="#203629" stopOpacity="0" />
@@ -225,11 +227,11 @@ function Eyes({ mood, blink, fill }: { mood: MascotMood; blink: boolean; fill: s
   if (mood === "think") return <>{eye(44.8, 47.8)}{lid(75.2)}</>;
   if (mood === "sad") return <>{eye(44.8, 50, 4.3)}{eye(75.2, 50, 4.3)}
     <path d="M33 35 Q41 36 49 39 M87 35 Q79 36 71 39" fill="none"
-      stroke={CHARCOAL} strokeWidth="1.9" strokeLinecap="round" /></>;
+      stroke={BROW} strokeWidth="1.9" strokeLinecap="round" /></>;
   if (mood === "surprise") return <>{eye(44.8, 47.8, 6.5)}{eye(75.2, 47.8, 6.5)}</>;
   if (mood === "proud") return <>{eye(44.8, 47.8, 5.1, true)}{eye(75.2, 47.8, 5.1, true)}
     <path d="M33 37 Q41 32 49 37 M87 37 Q79 32 71 37" fill="none"
-      stroke={CHARCOAL} strokeWidth="1.8" strokeLinecap="round" /></>;
+      stroke={BROW} strokeWidth="1.8" strokeLinecap="round" /></>;
   if (mood === "embarrassed") return <>{eye(46, 49.5, 4.2)}{eye(76.5, 49.5, 4.2)}</>;
   return <>{eye(44.8, 47.8)}{eye(75.2, 47.8)}</>;
 }

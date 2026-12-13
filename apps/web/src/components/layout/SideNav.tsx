@@ -66,7 +66,7 @@ export function SideNav() {
 
   return (
     <nav className="flex flex-col gap-2 w-full h-full" aria-label="主導航">
-      {/* Logo —— 文字 wordmark（lg+）；md 窄欄顯示熊貓圖示 */}
+      {/* Logo —— 文字 wordmark（lg+）；md 窄欄顯示縮寫 */}
       <Link
         href="/"
         onClick={() => {
@@ -74,13 +74,13 @@ export function SideNav() {
           haptic("light");
         }}
         className="block px-3 py-3 mb-2"
-        aria-label="聰聰學堂 · 回到首頁"
+        aria-label="R.W.J 台灣國小版 · 回到首頁"
       >
         <span className="hidden lg:inline brand-wordmark text-2xl tracking-tightest">
-          聰聰學堂
+          R.W.J 台灣國小版
         </span>
         <span className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-primary/10 text-primary font-extrabold text-lg">
-          聰
+          R
         </span>
       </Link>
 

@@ -1,5 +1,5 @@
 /**
- * 聪聪学堂 Service Worker（critic-7）
+ * R.W.J 台灣國小版 Service Worker（critic-7）
  *
  * 策略：
  *   - 壳层（导航请求 / manifest / 图标）：网络优先，失败回缓存 —— 离线也能进入上次访问过的页面
@@ -10,7 +10,7 @@
  * next 静态导出（output: "export"）下手写注册即可，注册脚本在 layout.tsx。
  */
 
-const VERSION = "v3";
+const VERSION = "v4";
 const SHELL_CACHE = `ctsf-shell-${VERSION}-jingtong-v1.8.3`;
 const DATA_CACHE = `ctsf-data-${VERSION}-jingtong-v1.8.3`;
 const STATIC_CACHE = `ctsf-static-${VERSION}`;

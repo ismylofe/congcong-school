@@ -166,7 +166,7 @@ function AchievementBadge({
             })
           }
           filename={`chengjiu-${ach.id}.png`}
-          shareText={`我在聰聰學堂解鎖了成就「${ach.name}」！`}
+          shareText={`我在 R.W.J 台灣國小版解鎖了成就「${ach.name}」！`}
           className="mt-2 min-h-11 w-full inline-flex items-center justify-center text-xs font-bold text-ink-light rounded-xl border border-bg-softer transition-colors hover:bg-bg-soft"
         >
           <span>分享成就</span>

@@ -40,7 +40,7 @@ export const MASCOT_SKINS: CosmeticItem[] = [
     id: "skin_default",
     type: "mascot_skin",
     name: "原版聰聰",
-    description: "我們最熟悉的貓熊聰聰",
+    description: "我們最熟悉的台灣黑熊聰聰",
     cost: 0,
     rarity: "common",
     starter: true,

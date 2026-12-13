@@ -20,7 +20,7 @@ const FLAME_ORANGE = "#FF9600";
 const GOLD = "#FFC800";
 const EEL = "#4B4B4B";
 
-export const SHARE_SLOGAN = "聰聰學堂 · 和聰聰一起天天進步";
+export const SHARE_SLOGAN = "R.W.J 台灣國小版 · 和聰聰一起天天進步";
 
 /** 連勝卡的一格（週一到週日） */
 export interface ShareWeekCell {
@@ -100,8 +100,8 @@ function paintBrandBackground(ctx: CanvasRenderingContext2D) {
   }
 }
 
-/** 聰聰簡筆（熊貓）：白團子 + 黑耳黑眼圈 + 小黑鼻（幾何對齊 Mascot.tsx） */
-function paintPanda(ctx: CanvasRenderingContext2D, cx: number, cy: number, size: number) {
+/** 聰聰簡筆（台灣黑熊）：黑團子 + 白眼睛 + 淺棕嘴鼻（幾何對齊 Mascot.tsx） */
+function paintBear(ctx: CanvasRenderingContext2D, cx: number, cy: number, size: number) {
   const s = size / 100; // 以 100 為基準的比例
   const black = "#2E2E2E";
   const white = "#FBFBFB";
@@ -114,18 +114,10 @@ function paintPanda(ctx: CanvasRenderingContext2D, cx: number, cy: number, size:
   ctx.arc(-24 * s, -34 * s, 13 * s, 0, Math.PI * 2);
   ctx.arc(24 * s, -34 * s, 13 * s, 0, Math.PI * 2);
   ctx.fill();
-  // 頭（白團子）
-  ctx.fillStyle = white;
-  ctx.beginPath();
-  ctx.ellipse(0, 0, 40 * s, 37 * s, 0, 0, Math.PI * 2);
-  ctx.fill();
-  // 黑眼圈
+  // 頭（黑團子）
   ctx.fillStyle = black;
   ctx.beginPath();
-  ctx.ellipse(-16 * s, -2 * s, 12 * s, 15 * s, -0.15, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.beginPath();
-  ctx.ellipse(16 * s, -2 * s, 12 * s, 15 * s, 0.15, 0, Math.PI * 2);
+  ctx.ellipse(0, 0, 40 * s, 37 * s, 0, 0, Math.PI * 2);
   ctx.fill();
   // 白眼窩
   ctx.fillStyle = white;
@@ -144,6 +136,11 @@ function paintPanda(ctx: CanvasRenderingContext2D, cx: number, cy: number, size:
   ctx.beginPath();
   ctx.arc(-13.5 * s, -5.5 * s, 1.6 * s, 0, Math.PI * 2);
   ctx.arc(16.5 * s, -5.5 * s, 1.6 * s, 0, Math.PI * 2);
+  ctx.fill();
+  // 淺棕色嘴鼻
+  ctx.fillStyle = "#C9A27A";
+  ctx.beginPath();
+  ctx.ellipse(0, 15 * s, 15 * s, 11 * s, 0, 0, Math.PI * 2);
   ctx.fill();
   // 鼻子
   ctx.fillStyle = black;
@@ -280,7 +277,7 @@ export async function renderStreakCard(input: StreakCardInput): Promise<Blob> {
   paintBrandBackground(ctx);
 
   // 聰聰
-  paintPanda(ctx, W / 2, 240, 200);
+  paintBear(ctx, W / 2, 240, 200);
 
   // 大火焰 + 連勝數字
   paintFlame(ctx, W / 2, 560, 260);
@@ -338,7 +335,7 @@ export async function renderBadgeCard(input: BadgeCardInput): Promise<Blob> {
   paintBrandBackground(ctx);
 
   // 聰聰
-  paintPanda(ctx, W / 2, 230, 190);
+  paintBear(ctx, W / 2, 230, 190);
 
   // 頂部小標題膠囊
   ctx.font = `800 40px ${FONT}`;
