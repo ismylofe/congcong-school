@@ -68,4 +68,4 @@ npm run type-check
 
 ## 📜 授權
 
-本專案採用 **MIT License**，詳見 [LICENSE](LICENSE)。
+本專案採用 **MIT License**，詳見 [LICENSE](LICENSE)。程式架構改自 [wuwangzhang1216/congcong-school](https://github.com/wuwangzhang1216/congcong-school)。
