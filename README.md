@@ -2,8 +2,6 @@
 
 > 一個免費、開源的國小學習網站，題目全部原創，介面使用繁體中文與台灣用語。
 
-本專案 fork 自 [wuwangzhang1216/ChinaTextbookStudyFree](https://github.com/wuwangzhang1216/ChinaTextbookStudyFree)，把原本的大陸版小學學習平台改成配合台灣國小教材的版本。
-
 ---
 
 ## 📚 教材範圍
@@ -70,6 +68,4 @@ npm run type-check
 
 ## 📜 授權
 
-本專案沿用原專案的 **MIT License**，詳見 [LICENSE](LICENSE)。
-
-Copyright (c) 2026 wangzhang wu
+本專案採用 **MIT License**，詳見 [LICENSE](LICENSE)。
